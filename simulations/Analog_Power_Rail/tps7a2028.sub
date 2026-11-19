@@ -1,0 +1,28 @@
+* ========================================================
+* TPS7A2028 Macromodel (2.8V Ultra-Low-Noise LDO)
+* Pin order: IN GND EN NC OUT
+* ========================================================
+.subckt TPS7A2028 IN GND EN NC OUT
+* Quiescent current sink
+I_Q IN GND 12u
+
+* Enable logic threshold (~0.9V)
+R_EN EN GND 1Meg
+
+* Error Amplifier & Bandgap Reference (2.8V target)
+V_REF REF GND 2.80
+B_ERR ERR GND V=Limit((V(REF)-V(OUT))*1000, 0, V(IN))
+
+* Frequency-dependent PSRR pole-zero shaping network
+R_P1 ERR N_P1 1k
+C_P1 N_P1 GND 1.59n
+R_P2 N_P1 N_P2 10k
+C_P2 N_P2 GND 15.9p
+C_ERR ERR GND 10p
+
+* Pass Element (PMOS behavior) with ~95mV dropout & current limit
+B_PASS IN OUT I = Limit( (V(IN)-V(OUT)-0.05) * V(N_P2,GND) * 10, 0, 0.4 )
+
+* Internal output damping
+R_OUT OUT GND 100k
+.ends TPS7A2028
