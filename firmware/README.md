@@ -1,6 +1,5 @@
 # Industrial Ultrasonic Measurement Device Firmware (ESP32-S3)
 
-![Pipeline Status](https://gitlab.com/ajguevaragamboa/ultrasonic-sensor-firmware/badges/main/pipeline.svg)
 ![Target](https://img.shields.io/badge/Target-ESP32--S3%20(Dual--Core)-blue.svg)
 ![Framework](https://img.shields.io/badge/ESP--IDF-v6.1%20%7C%20CI%20Latest-green.svg)
 ![Memory](https://img.shields.io/badge/Runtime%20Allocation-Zero%20Malloc-orange.svg)
