@@ -1,0 +1,17 @@
+menu "Ultrasonic Meter Test & Simulation"
+
+    config USM_RUN_TESTBENCH
+        bool "Run deterministic testbench suite on boot"
+        default y
+        help
+            Executes unit/integration checks for NULL guards, ADS7042 decode,
+            ring buffer, dB math, hysteresis, audio synthesis, NVS/CRC, and CLI.
+
+    config USM_SIM_DB_STREAM
+        bool "Simulate ultrasonic dB sweep and print simulated display"
+        default y
+        help
+            When hardware SPI is disabled, injects simulated ultrasonic blocks
+            and prints the formatted UI frame (dB, bar, GOOD/WARN/BAD) to log.
+
+endmenu

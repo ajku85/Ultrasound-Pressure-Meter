@@ -1,0 +1,20 @@
+
+# ESP-IDF build artifacts & generated configs
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# CLion / JetBrains IDE files
+.idea/
+cmake-build-*/
+
+# Doxygen generated output
+docs/html/
+docs/latex/
+public/
+
+# OS & editor temporary files
+*.swp
+*~
+.DS_Store
